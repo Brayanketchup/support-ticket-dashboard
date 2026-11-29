@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useMemo,
   useState,
 } from 'react';
@@ -107,6 +106,15 @@ function TicketTable({
   const [currentPage, setCurrentPage] =
     useState(1);
 
+  const [previousTickets, setPreviousTickets] =
+    useState(tickets);
+
+  // New filter results start again on the first page.
+  if (tickets !== previousTickets) {
+    setPreviousTickets(tickets);
+    setCurrentPage(1);
+  }
+
   const sortedTickets = useMemo(() => {
     return [...tickets].sort(
       (first, second) => {
@@ -120,7 +128,7 @@ function TicketTable({
           sortKey,
         );
 
-        let comparison = 0;
+        let comparison: number;
 
         if (
           typeof firstValue === 'number' &&
@@ -151,16 +159,6 @@ function TicketTable({
     1,
     Math.ceil(sortedTickets.length / pageSize),
   );
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [tickets, pageSize]);
-
-  useEffect(() => {
-    if (currentPage > pageCount) {
-      setCurrentPage(pageCount);
-    }
-  }, [currentPage, pageCount]);
 
   const visibleTickets = useMemo(() => {
     const startIndex =
@@ -226,11 +224,12 @@ function TicketTable({
 
           <select
             value={pageSize}
-            onChange={(event) =>
+            onChange={(event) => {
               setPageSize(
                 Number(event.target.value),
-              )
-            }
+              );
+              setCurrentPage(1);
+            }}
           >
             <option value={25}>25</option>
             <option value={50}>50</option>

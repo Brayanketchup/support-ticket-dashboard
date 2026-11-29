@@ -107,6 +107,21 @@ function App() {
         const validation =
           validateTicketData(data);
 
+        const developers = getDeveloperOptions(
+          validation.tickets,
+        );
+
+        if (
+          developers.length > 0 &&
+          !developers.includes(DEFAULT_DEVELOPER)
+        ) {
+          setFilters(
+            createDefaultTicketFilters(
+              developers[0],
+            ),
+          );
+        }
+
         setTickets(validation.tickets);
         setInvalidRecordCount(
           validation.invalidRecordCount,
@@ -131,24 +146,6 @@ function App() {
     () => getDeveloperOptions(tickets),
     [tickets],
   );
-
-  useEffect(() => {
-    if (
-      developerOptions.length > 0 &&
-      !developerOptions.includes(
-        filters.developerName,
-      )
-    ) {
-      setFilters(
-        createDefaultTicketFilters(
-          developerOptions[0],
-        ),
-      );
-    }
-  }, [
-    developerOptions,
-    filters.developerName,
-  ]);
 
   const ownedTickets = useMemo(
     () =>
