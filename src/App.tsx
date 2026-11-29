@@ -300,7 +300,7 @@ function App() {
             >
               {dataSource === 'private'
                 ? 'Local private data'
-                : 'Sanitized sample data'}
+                : 'Fictional sample data'}
             </span>
           </div>
         </div>
